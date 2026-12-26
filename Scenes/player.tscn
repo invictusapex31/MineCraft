@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://dw88dgsliemvb"]
+
+[ext_resource type="Script" uid="uid://cy32cu1stwklr" path="res://Scripts/player.gd" id="1_v0iea"]
+[ext_resource type="Texture2D" path="res://resources/icons/grass.png" id="2_h4iuc"]
+[ext_resource type="Texture2D" path="res://resources/icons/leaves.png" id="3_fd4e3"]
+[ext_resource type="Texture2D" path="res://resources/icons/stone.png" id="4_qqcod"]
+[ext_resource type="Texture2D" path="res://resources/icons/wood.png" id="5_igrcy"]
+[ext_resource type="Texture2D" path="res://resources/icons/wood_planks.png" id="6_fs7ks"]
+[ext_resource type="Texture2D" path="res://resources/icons/bricks_dark.png" id="7_l6n3p"]
+[ext_resource type="Texture2D" path="res://resources/icons/coal.png" id="8_olqyp"]
+[ext_resource type="Texture2D" path="res://resources/icons/dirt.png" id="9_wpjfl"]
+[ext_resource type="Texture2D" path="res://resources/icons/exclamation.png" id="10_bi64h"]
+[ext_resource type="Texture2D" path="res://resources/icons/snow.png" id="11_2ijsl"]
+[ext_resource type="Texture2D" path="res://resources/icons/bricks_yellow.png" id="12_p1odr"]
+[ext_resource type="Texture2D" path="res://resources/icons/bricks_red.png" id="13_0gysh"]
+[ext_resource type="Texture2D" path="res://resources/icons/bricks_grey.png" id="14_vfarp"]
+[ext_resource type="Texture2D" path="res://resources/icons/block_square.png" id="15_y6uwr"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_vlkex"]
+radius = 1.0
+height = 4.0
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_g0ts6"]
+radius = 1.0
+height = 4.0
+
+[node name="Player" type="CharacterBody3D" unique_id=1513312168]
+script = ExtResource("1_v0iea")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=767823353]
+shape = SubResource("CapsuleShape3D_vlkex")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=873864226]
+mesh = SubResource("CapsuleMesh_g0ts6")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=172374024]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0771964, 0)
+
+[node name="RayCast3D" type="RayCast3D" parent="Camera3D" unique_id=109498305]
+target_position = Vector3(0, 0, -8)
+
+[node name="Hotbar" type="ItemList" parent="." unique_id=2084265409]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -234.5
+offset_top = -81.0
+offset_right = 301.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 0
+item_count = 15
+max_columns = 15
+item_0/text = "1"
+item_0/icon = ExtResource("2_h4iuc")
+item_1/text = "2"
+item_1/icon = ExtResource("3_fd4e3")
+item_2/text = "3"
+item_2/icon = ExtResource("4_qqcod")
+item_3/text = "4"
+item_3/icon = ExtResource("5_igrcy")
+item_4/text = "5"
+item_4/icon = ExtResource("6_fs7ks")
+item_5/text = "6"
+item_5/icon = ExtResource("7_l6n3p")
+item_6/text = "7"
+item_6/icon = ExtResource("8_olqyp")
+item_7/text = "8"
+item_7/icon = ExtResource("9_wpjfl")
+item_8/text = "9"
+item_8/icon = ExtResource("10_bi64h")
+item_9/text = "10"
+item_9/icon = ExtResource("11_2ijsl")
+item_10/text = "11"
+item_10/icon = ExtResource("12_p1odr")
+item_11/text = "12"
+item_11/icon = ExtResource("13_0gysh")
+item_12/text = "13"
+item_12/icon = ExtResource("14_vfarp")
+item_13/text = "14"
+item_13/icon = ExtResource("7_l6n3p")
+item_14/text = "15"
+item_14/icon = ExtResource("15_y6uwr")
